@@ -300,7 +300,7 @@ NODE_ENV=development npm run server:dev
 ### Current Limitations
 1. **SSE Authentication**: EventSource doesn't support custom headers, limiting auth options
 2. **Message History**: Limited pagination (could implement infinite scroll)
-3. **File Uploads**: Not implemented (would need separate endpoint)
+3. **File Uploads**: Not implemented (would need a separate endpoint)
 4. **Message Editing**: Not supported (would need message versioning)
 5. **User Presence**: Basic implementation (could add more detailed status)
 
@@ -309,12 +309,3 @@ NODE_ENV=development npm run server:dev
 2. **Server-side Decryption**: Enables message history but requires server trust
 3. **MongoDB vs PostgreSQL**: Chose MongoDB for document flexibility
 4. **JWT vs Sessions**: Chose JWT for stateless scaling
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
-5. Ensure all tests pass
-6. Submit a pull request
