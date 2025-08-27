@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import Cookies from 'js-cookie';
 import { User, AuthContextType } from '../types';
 import apiClient from '../utils/api';
 
@@ -24,8 +25,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   useEffect(() => {
     // Check for existing token on mount
-    const savedToken = localStorage.getItem('token');
-    const savedUser = localStorage.getItem('user');
+    const savedToken = Cookies.get('token');
+    const savedUser = Cookies.get('user');
     
     if (savedToken && savedUser) {
       try {
@@ -35,8 +36,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         apiClient.setToken(savedToken);
       } catch (error) {
         // Invalid saved data, clear it
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
+        Cookies.remove('token');
+        Cookies.remove('user');
       }
     }
   }, []);
@@ -51,9 +52,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setUser(response.user);
       setToken(response.token);
       
-      // Save to localStorage
-      localStorage.setItem('token', response.token);
-      localStorage.setItem('user', JSON.stringify(response.user));
+      // Save to cookies with secure options
+      Cookies.set('token', response.token, { 
+        expires: 7, // 7 days
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict'
+      });
+      Cookies.set('user', JSON.stringify(response.user), { 
+        expires: 7, // 7 days
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict'
+      });
       
       // Set token in API client
       apiClient.setToken(response.token);
@@ -76,9 +85,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setUser(response.user);
       setToken(response.token);
       
-      // Save to localStorage
-      localStorage.setItem('token', response.token);
-      localStorage.setItem('user', JSON.stringify(response.user));
+      // Save to cookies with secure options
+      Cookies.set('token', response.token, { 
+        expires: 7, // 7 days
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict'
+      });
+      Cookies.set('user', JSON.stringify(response.user), { 
+        expires: 7, // 7 days
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict'
+      });
       
       // Set token in API client
       apiClient.setToken(response.token);
@@ -96,9 +113,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setToken(null);
     setError(null);
     
-    // Clear localStorage
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    // Clear cookies
+    Cookies.remove('token');
+    Cookies.remove('user');
     
     // Clear token in API client
     apiClient.setToken(null);
